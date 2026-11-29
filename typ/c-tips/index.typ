@@ -7,7 +7,7 @@
   zh: [给嵌入式C开发者的贴士],
 ))
 
-#tr((
+#tr(
 en: [
   This chapter collects a variety of tips that might be useful to
   experienced embedded C developers looking to start writing Rust. It will
@@ -32,17 +32,17 @@ ru: [
 ],
 zh: [
   这个章节收集了可能对于刚开始编写Rust的，有经验的嵌入式C开发者来说，有用的各种各样的贴士。它将解释你在C中可能已经用到的那些东西与Rust中的有何不同。
-]))
+])
 
-== #tr((
+== #tr(
   en: [Preprocessor],
   de: [Präprozessor],
   ja: [プリプロセッサ],
   ru: [Препроцессор],
   zh: [预处理器],
-))
+)
 
-#tr((
+#tr(
 en: [
   In embedded C it is very common to use the preprocessor for a variety of
   purposes, such as:
@@ -77,9 +77,9 @@ zh: [
   - 使用`#ifdef`编译时选择代码块
   - 编译时的数组大小和计算
   - 用来简化常见的模式的宏(避免调用函数的开销)
-]))
+])
 
-#tr((
+#tr(
 en: [
   In Rust there is no preprocessor, and so many of these use cases are
   addressed differently. In the rest of this section we cover various
@@ -102,18 +102,18 @@ ru: [
 ],
 zh: [
   在Rust中没有预处理器，所以许多案例有不同的处理方法。本章节剩下的部分，我们将介绍各种替代预处理器的方法。
-]))
+])
 
-=== #tr((
+=== #tr(
   en: [Compile-Time Code Selection],
   de: [Code-Auswahl zur Kompilierzeit],
   ja: [コンパイル時コード選択],
   ru: [Выбор кода на этапе компиляции],
   zh: [编译时的代码选择],
-))
+)
 
 #let url_features = "https://doc.rust-lang.org/cargo/reference/manifest.html#the-features-section"
-#tr((
+#tr(
 en: [
   The closest match to `#ifdef ... #endif` in Rust are
   #link(url_features)[Cargo features].
@@ -153,9 +153,9 @@ ru: [
 zh: [
   Rust中最接近`#ifdef ... #endif`的是#link(url_features)[Cargo features]。这些比C预处理器更正式一点:
   每个crate显式列举的，所有可能的features只能是关了的或者打开了的。当你把一个crate列为依赖项时，Features被打开，且是可添加的：如果你依赖树中的任何crate为另一个crate打开了一个feature，那么这个feature将为所有使用那个crate的用户而打开。
-]))
+])
 
-#tr((
+#tr(
 en: [
   For example, you might have a crate which provides a library of signal
   processing primitives. Each one might take some extra time to compile or
@@ -186,7 +186,7 @@ zh: [
   signal processing
   primitives)。每个基本类型可能带来一些额外的时间去编译大量的常量，你想要避开这些常量。你可以为你的`Cargo.toml`中每个组件声明一个Cargo
   feature。
-]))
+])
 
 ```toml
 [features]
@@ -194,7 +194,7 @@ FIR = []
 IIR = []
 ```
 
-#tr((
+#tr(
 en: [
   Then, in your code, use `#[cfg(feature="FIR")]` to control what is
   included.
@@ -212,7 +212,7 @@ ru: [
 ],
 zh: [
   然后，在你的代码中，使用`#[cfg(feature="FIR")]`去控制要包含什么东西。
-]))
+])
 
 #raw(block: true, lang: "rust",
 "/// " + ts((
@@ -230,7 +230,7 @@ pub mod fir;
 pub mod iir;
 ")
 
-#tr((
+#tr(
 en: [
   You can similarly include code blocks only if a feature is _not_
   enabled, or if any combination of features are or are not enabled.
@@ -253,10 +253,10 @@ ru: [
 zh: [
   同样地，你可以控制，只有当某个feature _没有_
   被打开时，包含代码块，或者某些features的组合被打开或者被关闭时。
-]))
+])
 
 #let url_conditional = "https://doc.rust-lang.org/reference/conditional-compilation.html"
-#tr((
+#tr(
 en: [
   Additionally, Rust provides a number of automatically-set conditions you
   can use, such as `target_arch` to select different code based on
@@ -287,9 +287,9 @@ zh: [
   另外，Rust提供了许多可以使用的自动配置了的条件，比如`target_arch`用来选择不同的代码所基于的架构。对于条件编译的全部细节，可以参看the
   Rust
   reference的#link(url_conditional)[conditional compilation]章节。
-]))
+])
 
-#tr((
+#tr(
 en: [
   The conditional compilation will only apply to the next statement or
   block. If a block can not be used in the current scope then the `cfg`
@@ -326,17 +326,17 @@ ru: [
 zh: [
   条件编译将只应用于下一条语句或者块。如果一个块不能在现在的作用域中被使用，那么`cfg`属性将需要被多次使用。值得注意的是大多数时间，仅是包含所有的代码而让编译器在优化时去删除死代码(dead
   code)更好，通常，在移除不使用的代码方面的工作，编译器做得很好。
-]))
+])
 
-=== #tr((
+=== #tr(
   en: [Compile-Time Sizes and Computation],
   de: [Größen und Berechnungen zur Kompilierzeit],
   ja: [コンパイル時サイズとコンパイル時計算],
   ru: [Размеры и вычисления на этапе компиляции],
   zh: [编译时大小和计算],
-))
+)
 
-#tr((
+#tr(
 en: [
   Rust supports `const fn`, functions which are guaranteed to be evaluable
   at compile-time and can therefore be used where constants are required,
@@ -362,7 +362,7 @@ ru: [
 ],
 zh: [
   Rust支持`const fn`，`const fn`是在编译时可以被计算的函数，因此可以被用在需要常量的地方，比如在数组的大小中。这个能与上述的features一起使用，比如:
-]))
+])
 
 ```rust
 const fn array_size() -> usize {
@@ -375,7 +375,7 @@ const fn array_size() -> usize {
 static BUF: [u32; array_size()] = [0u32; array_size()];
 ```
 
-#tr((
+#tr(
 en: [
   These are new to stable Rust as of 1.31, so documentation is still
   sparse. The functionality available to `const fn` is also very limited
@@ -404,18 +404,18 @@ ru: [
 zh: [
   这些对于stable版本的Rust来说是新的特性，从1.31开始引入，因此文档依然很少。在写这篇文章的时候`const fn`可用的功能也非常有限;
   在未来的Rust release版本中，我们可以期望`const fn`将带来更多的功能。
-]))
+])
 
-=== #tr((
+=== #tr(
   en: [Macros],
   de: [Makros],
   ja: [マクロ],
   ru: [Макросы],
   zh: [宏],
-))
+)
 
 #let url_macros = "https://doc.rust-lang.org/book/ch19-06-macros.html"
-#tr((
+#tr(
 en: [
   Rust provides an extremely powerful #link(url_macros)[macro system].
   While the C preprocessor operates almost directly on the text of your
@@ -463,9 +463,9 @@ zh: [
   _声明宏_ 和 _过程宏_ 。前者更简单也最常见;
   它们看起来像是函数调用，且能扩展成一个完整的表达式，语句，项，或者模式。过程宏更复杂但是却能让Rust更强大:
   它们可以把任一条Rust语法变成一个新的Rust语法。
-]))
+])
 
-#tr((
+#tr(
 en: [
   In general, where you might have used a C preprocessor macro, you
   probably want to see if a macro-by-example can do the job instead. They
@@ -504,10 +504,10 @@ ru: [
 ],
 zh: [
   通常，你可能想知道在那些使用一个C预处理器宏的地方，能否使用一个声明宏做同样的工作。你可以在crate中定义它们，且在你的crate中轻松使用它们或者导出给其他人用。但是请注意，因为它们必须扩展成完整的表达式，语句，项或者模式，因此C预处理器宏的某些用例没法用，比如可以扩展成一个变量名的一部分的宏或者可以把列表中的项扩展成不完整的集合的宏。
-]))
+])
 
 #let url_inline = "https://doc.rust-lang.org/reference/attributes.html#inline-attribute"
-#tr((
+#tr(
 en: [
   As with Cargo features, it is worth considering if you even need the
   macro. In many cases a regular function is easier to understand and will
@@ -552,9 +552,9 @@ zh: [
   #link(url_inline)[attributes]
   能让你更深入控制这个过程，这里也要小心 -
   编译器会从同一个crate的恰当的地方自动地内联函数，因此不恰当地强迫它内联函数实际可能会导致性能下降。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Explaining the entire Rust macro system is out of scope for this tips
   page, so you are encouraged to consult the Rust documentation for full
@@ -576,18 +576,18 @@ ru: [
 ],
 zh: [
   研究完整的Rust宏系统超出了本节内容，因此我们鼓励你去查阅Rust文档了解完整的细节。
-]))
+])
 
-== #tr((
+== #tr(
   en: [Build System],
   de: [Build System],
   ja: [ビルドシステム],
   ru: [Система сборки],
   zh: [编译系统],
-))
+)
 
 #let url_build_scripts = "https://doc.rust-lang.org/cargo/reference/build-scripts.html"
-#tr((
+#tr(
 en: [
   Most Rust crates are built using Cargo (although it is not required).
   This takes care of many difficult problems with traditional build
@@ -623,9 +623,9 @@ ru: [
 zh: [
   大多数Rust crates使用Cargo编译
   (即使这不是必须的)。这解决了传统编译系统带来的许多难题。然而，你可能希望自定义编译过程。为了实现这个目的，Cargo提供了#link(url_build_scripts)[`build.rs`脚本]。它们是可以根据需要与Cargo编译系统进行交互的Rust脚本。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Common use cases for build scripts include:
   - provide build-time information, for example statically embedding the
@@ -669,9 +669,9 @@ zh: [
   - 根据被选择的features或者其它逻辑在编译时生成链接脚本
   - 改变Cargo的编译配置
   - 添加额外的静态链接库以进行链接
-]))
+])
 
-#tr((
+#tr(
 en: [
   At present there is no support for post-build scripts, which you might
   traditionally have used for tasks like automatic generation of binaries
@@ -695,18 +695,18 @@ ru: [
 ],
 zh: [
   现在还不支持post-build脚本，通常将它用于像是从编译的对象自动生生成二进制文件或者打印编译信息这类任务中。
-]))
+])
 
-=== #tr((
+=== #tr(
   en: [Cross-Compiling],
   de: [Cross-Kompilierung],
   ja: [クロスコンパイル],
   ru: [Кросс-компиляция],
   zh: [交叉编译],
-))
+)
 
 #let app_pth = `target/thumbv6m-none-eabi/debug/myapp`
-#tr((
+#tr(
 en: [
   Using Cargo for your build system also simplifies cross-compiling. In
   most cases it suffices to tell Cargo `--target thumbv6m-none-eabi` and
@@ -731,10 +731,10 @@ ru: [
 zh: [
   为你的编译系统使用Cargo也能简化交叉编译。在大多数例子里，告诉Cargo
   `--target thumbv6m-none-eabi`就行了，可以在#app_pth;中找到一个合适的可执行文件。
-]))
+])
 
 #let ln_xargo = link("https://github.com/japaric/xargo")[Xargo]
-#tr((
+#tr(
 en: [
   For platforms not natively supported by Rust, you will need to build
   `libcore` for that target yourself. On such platforms,
@@ -760,17 +760,17 @@ ru: [
 ],
 zh: [
   对于那些并不是Rust原生支持的平台，将需要自己为那个目标平台编译`libcore`。遇到这样的平台，#ln_xargo;可以作为Cargo的替代来使用，它可以自动地为你编译`libcore`。
-]))
+])
 
-== #tr((
+== #tr(
   en: [Iterators vs Array Access],
   de: [Iteratoren vs.~Array-Zugriff],
   ja: [イテレータ vs 配列アクセス],
   ru: [Итераторы вместо доступа по индексу],
   zh: [迭代器与数组访问],
-))
+)
 
-#tr((
+#tr(
 en: [
   In C you are probably used to accessing arrays directly by their index:
 ],
@@ -786,7 +786,7 @@ ru: [
 ],
 zh: [
   在C中，你可能习惯于通过索引直接访问数组:
-]))
+])
 
 ```c
 int16_t arr[16];
@@ -796,7 +796,7 @@ for(i=0; i<sizeof(arr)/sizeof(arr[0]); i++) {
 }
 ```
 
-#tr((
+#tr(
 en: [
   In Rust this is an anti-pattern: indexed access can be slower (as it
   needs to be bounds checked) and may prevent various compiler
@@ -829,9 +829,9 @@ ru: [
 zh: [
   在Rust中，这是一个反模式(anti-pattern)：索引访问可能会更慢(因为它可能需要做边界检查)且可能会阻止编译器的各种优化。这是一个重要的区别，值得再重复一遍:
   Rust会在手动的数组索引上进行越界检查以保障内存安全性，而C允许索引数组外的内容。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Instead, use iterators:
 ],
@@ -846,7 +846,7 @@ ru: [
 ],
 zh: [
   可以使用迭代器来替代:
-]))
+])
 
 ```rust
 let arr = [0u16; 16];
@@ -855,7 +855,7 @@ for element in arr.iter() {
 }
 ```
 
-#tr((
+#tr(
 en: [
   Iterators provide a powerful array of functionality you would have to
   implement manually in C, such as chaining, zipping, enumerating, finding
@@ -882,11 +882,11 @@ ru: [
 ],
 zh: [
   迭代器提供了一个有强大功能的数组，在C中你不得不手动实现它，比如chaining，zipping，enumerating，找到最小或最大值，summing，等等。迭代器方法也能被链式调用，提供了可读性非常高的数据处理代码。
-]))
+])
 
 #let url_iter_book = "https://doc.rust-lang.org/book/ch13-02-iterators.html"
 #let url_iter_doc = "https://doc.rust-lang.org/core/iter/trait.Iterator.html"
-#tr((
+#tr(
 en: [
   See the #link(url_iter_book)[Iterators in the Book] and
   #link(url_iter_doc)[Iterator documentation] for more details.
@@ -905,18 +905,18 @@ ru: [
 ],
 zh: [
   阅读#link(url_iter_book)[Iterators in the Book]和#link(url_iter_doc)[Iterator documentation]获取更多细节。
-]))
+])
 
-== #tr((
+== #tr(
   en: [References vs Pointers],
   de: [Referenzen vs.~Zeiger],
   ja: [参照 vs ポインタ],
   ru: [Ссылки и указатели],
   zh: [引用和指针],
-))
+)
 
 #let url_derefraw = "https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html#dereferencing-a-raw-pointer"
-#tr((
+#tr(
 en: [
   In Rust, pointers (called #link(url_derefraw)[_raw pointers_])
   exist but are only used in specific circumstances, as dereferencing them
@@ -946,9 +946,9 @@ ru: [
 zh: [
   在Rust中，存在指针(被叫做
   #link(url_derefraw)[_裸指针_])但是只能在特殊的环境中被使用，因为解引用裸指针总是被认为是`unsafe`的 -- Rust通常不能保障指针背后有什么。
-]))
+])
 
-#tr((
+#tr(
 en: [
   In most cases, we instead use _references_, indicated by the `&`
   symbol, or _mutable references_, indicated by `&mut`. References
@@ -990,9 +990,9 @@ zh: [
   _可变引用_，由`&mut`指出。引用与指针相似，因为它能被解引用来访问底层的数据，但是它们是Rust的所有权系统的一个关键部分:
   Rust将严格强迫你在任何给定时间只有一个可变引用 _或者_
   对相同数据的多个不变引用。
-]))
+])
 
-#tr((
+#tr(
 en: [
   In practice this means you have to be more careful about whether you
   need mutable access to data: where in C the default is mutable and you
@@ -1015,9 +1015,9 @@ ru: [
 ],
 zh: [
   在实践中，这意味着你必须要更加小心你是否需要对数据的可变访问：在C中默认是可变的，你必须显式地使用`const`，在Rust中正好相反。
-]))
+])
 
-#tr((
+#tr(
 en: [
   One situation where you might still use raw pointers is interacting
   directly with hardware (for example, writing a pointer to a buffer into
@@ -1046,17 +1046,17 @@ ru: [
 ],
 zh: [
   某个情况下，你可能仍然要使用裸指针直接与硬件进行交互(比如，写入一个指向DMA外设寄存器中的缓存的指针)，它们也被所有的外设访问crates在底层使用，让你可以读取和写入存储映射寄存器。
-]))
+])
 
-== #tr((
+== #tr(
   en: [Volatile Access],
   de: [Volatiler (unsicherer) Zugriff],
   ja: [Volatileアクセス],
   ru: [Летучий (volatile) доступ],
   zh: [Volatile访问],
-))
+)
 
-#tr((
+#tr(
 en: [
   In C, individual variables may be marked `volatile`, indicating to the
   compiler that the value in the variable may change between accesses.
@@ -1082,11 +1082,11 @@ ru: [
 ],
 zh: [
   在C中，某个变量可能被标记成`volatile`，向编译器指出，变量中的值在访问间可能改变。Volatile变量通常用于一个与存储映射的寄存器有关的嵌入式上下文中。
-]))
+])
 
 #let ln_read = link("https://doc.rust-lang.org/core/ptr/fn.read_volatile.html")[`core::ptr::read_volatile`]
 #let ln_write = link("https://doc.rust-lang.org/core/ptr/fn.write_volatile.html")[`core::ptr::write_volatile`]
-#tr((
+#tr(
 en: [
   In Rust, instead of marking a variable as `volatile`, we use specific
   methods to perform volatile access: #ln_read and #ln_write.
@@ -1119,9 +1119,9 @@ zh: [
   #ln_read 和 #ln_write。这些方法使用一个
   `*const T` 或者一个 `*mut T` (上面说的 _裸指针_
   )，执行一个volatile读取或者写入。
-]))
+])
 
-#tr((
+#tr(
 en: [
   For example, in C you might write:
 ],
@@ -1136,7 +1136,7 @@ ru: [
 ],
 zh: [
   比如，在C中你可能这样写:
-]))
+])
  
 #raw(block: true, lang: "c",
 "volatile bool signalled = false;
@@ -1182,7 +1182,7 @@ void driver() {
 }
 ")
 
-#tr((
+#tr(
 en: [
   The equivalent in Rust would use volatile methods on each access:
 ],
@@ -1197,7 +1197,7 @@ ru: [
 ],
 zh: [
   在Rust中对每个访问使用volatile方法能达到相同的效果:
-]))
+])
 
 #raw(block: true, lang: "rust",
 "static mut SIGNALLED: bool = false;
@@ -1253,7 +1253,7 @@ fn driver() {
 }
 ")
 
-#tr((
+#tr(
 en: [
   A few things are worth noting in the code sample:
   - We can pass `&mut SIGNALLED` into the function requiring `*mut T`, since `&mut T`
@@ -1297,9 +1297,9 @@ zh: [
   - 我们可以把`&mut SIGNALLED`传递给要求`*mut T`的函数中，因为`&mut T`会自动转换成一个`*mut T`
   (对于`*const T`来说是一样的)
   - 我们需要为`read_volatile`/`write_volatile`方法使用`unsafe`块，因为它们是`unsafe`的函数。确保操作安全变成了程序员的责任：看方法的文档获得更多细节。
-]))
+])
 
-#tr((
+#tr(
 en: [
   It is rare to require these functions directly in your code, as they
   will usually be taken care of for you by higher-level libraries. For
@@ -1332,17 +1332,17 @@ ru: [
 ],
 zh: [
   在你的代码中直接使用这些函数是很少见的，因为它们通常由更高级的库封装起来为你提供服务。对于存储映射的外设，提供外设访问的crates将自动实现volatile访问，而对于并发的基本类型，存在更好的抽象可用。(看#link(<concurrency>)[并发章节])
-]))
+])
 
-== #tr((
+== #tr(
   en: [Packed and Aligned Types],
   de: [Gepackte und ausgerichtete Datentypen],
   ja: [パック型と整列型],
   ru: [Упакованные и выровненные типы],
   zh: [填充和对齐类型],
-))
+)
 
-#tr((
+#tr(
 en: [
   In embedded C it is common to tell the compiler a variable must have a
   certain alignment or a struct must be packed rather than aligned,
@@ -1366,9 +1366,9 @@ ru: [
 ],
 zh: [
   在嵌入式C中，告诉编译器一个变量必须遵守某个对齐或者一个结构体必须被填充而不是对齐，是很常见的行为，通常是为了满足特定的硬件或者协议要求。
-]))
+])
 
-#tr((
+#tr(
 en: [
   In Rust this is controlled by the `repr` attribute on a struct or union.
   The default representation provides no guarantees of layout, so should
@@ -1399,7 +1399,7 @@ ru: [
 ],
 zh: [
   在Rust中，这由一个结构体或者联合体上的`repr`属性来控制。默认的表示(representation)不保障布局，因此不应该被用于与硬件或者C互用的代码。编译器可能会对结构体成员重新排序或者插入填充，且这种行为可能在未来的Rust版本中改变。
-]))
+])
 
 #raw(block: true, lang: "rust",
 "struct Foo {
@@ -1426,7 +1426,7 @@ fn main() {
   )) + "
 ")
 
-#tr((
+#tr(
 en: [
   To ensure layouts that are interoperable with C, use `repr(C)`:
 ],
@@ -1441,7 +1441,7 @@ ru: [
 ],
 zh: [
   使用`repr(C)`可以确保布局可以与C互用。
-]))
+])
 
 #raw(block: true, lang: "rust",
 "#[repr(C)]
@@ -1475,7 +1475,7 @@ fn main() {
   )) + "
 ")
 
-#tr((
+#tr(
 en: [
   To ensure a packed representation, use `repr(packed)`:
 ],
@@ -1490,7 +1490,7 @@ ru: [
 ],
 zh: [
   使用`repr(packed)`去确保表示(representation)被填充了:
-]))
+])
 
 #raw(block: true, lang: "rust",
 "#[repr(packed)]
@@ -1536,7 +1536,7 @@ fn main() {
   )) + "
 ")
 
-#tr((
+#tr(
 en: [
   Note that using `repr(packed)` also sets the alignment of the type to `1`.
 ],
@@ -1553,9 +1553,9 @@ ru: [
 ],
 zh: [
   注意使用`repr(packed)`也会将类型的对齐设置成`1` 。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Finally, to specify a specific alignment, use `repr(align(n))`, where
   `n` is the number of bytes to align to (and must be a power of two):
@@ -1576,7 +1576,7 @@ ru: [
 ],
 zh: [
   最后，为了指定一个特定的对齐，可以使用`repr(align(n))`，`n`是要对齐的字节数(必须是2的幂):
-]))
+])
 
 #raw(block: true, lang: "rust",
 "#[repr(C)]
@@ -1612,7 +1612,7 @@ fn main() {
   )) + "
 ")
 
-#tr((
+#tr(
 en: [
   Note we can combine `repr(C)` with `repr(align(n))` to obtain an aligned
   and C-compatible layout. It is not permissible to combine
@@ -1642,10 +1642,10 @@ ru: [
 ],
 zh: [
   注意我们可以结合`repr(C)`和`repr(align(n))`来获取一个对齐的c兼容的布局。不允许将`repr(align(n))`和`repr(packed)`一起使用，因为`repr(packed)`将对齐设置为`1`。也不允许一个`repr(packed)`类型包含一个`repr(align(n))`类型。
-]))
+])
 
 #let url_layout = "https://doc.rust-lang.org/reference/type-layout.html"
-#tr((
+#tr(
 en: [
   For further details on type layouts, refer to the #link(url_layout)[type layout]
   chapter of the Rust Reference.
@@ -1663,20 +1663,20 @@ ru: [
 ],
 zh: [
   关于类型布局更多的细节，参考the Rust Reference的#link(url_layout)[type layout]章节。
-]))
+])
 
-== #tr((
+== #tr(
   en: [Other Resources],
   de: [Weitere Ressourcen],
   ja: [その他のリソース],
   ru: [Другие ресурсы],
   zh: [其它资源],
-))
+)
 
 #let url_faq = "https://docs.rust-embedded.org/faq.html"
 #let url_for_c = "http://blahg.josefsipek.net/?p=580"
 #let url_pointers = "https://github.com/diwic/reffers-rs/blob/master/docs/Pointers.html"
-#tr((
+#tr(
 en: [
   - In this book:
     - #link(<c-with-rust>)[A little C with your Rust]
@@ -1717,4 +1717,4 @@ zh: [
   - #link(url_faq)[The Rust Embedded FAQs]
   - #link(url_for_c)[Rust Pointers for C Programmers]
   - #link(url_pointers)[I used to use pointers - now what?]
-]))
+])

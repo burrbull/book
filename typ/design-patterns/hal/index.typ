@@ -7,7 +7,7 @@
 ), offset: whole)
 
 #let url_quide = "https://rust-lang.github.io/api-guidelines/"
-#tr((
+#tr(
 en: [
   This is a set of common and recommended patterns for writing hardware
   abstraction layers (HALs) for microcontrollers in Rust. These patterns
@@ -53,4 +53,4 @@ zh: [
   - #link(<hal-interoperability>)[互用性]
   - #link(<hal-predictability>)[可预见性]
   - #link(<hal-gpio>)[GPIO]
-]))
+])

@@ -45,7 +45,8 @@
 )
 
 // content: use in other places
-#let tr(dict, default: todo) = {
+#let tr(default: todo, ..dict) = {
+  let dict = dict.named()
   if true {
     for l in dict.keys() {
       assert(l in languages, message: "Language `"+l+"` is not supported yet")
@@ -64,7 +65,7 @@
 
 #let h1(it, offset: 0) = {
   if type(it) == dictionary {
-    it = tr(it)
+    it = tr(..it)
   }
   if tgt == "pdf" {
     heading(it, depth: 1, offset: offset)

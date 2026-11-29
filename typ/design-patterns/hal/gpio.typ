@@ -7,15 +7,15 @@
 ), offset: whole*2)
 <hal-gpio>
 
-= #tr((
+= #tr(
   en: [Pin types are zero-sized by default],
   de: [Pin-Typen haben standardmäßig die Größe Null],
   ru: [Типы выводов по умолчанию имеют нулевой размер],
   zh: [Pin类型默认是零大小的],
-)) (C-ZST-PIN)
+) (C-ZST-PIN)
 <c-zst-pin>
 
-#tr((
+#tr(
 en: [
   GPIO Interfaces exposed by the HAL should provide dedicated zero-sized
   types for each pin on every interface or port, resulting in a zero-cost
@@ -35,9 +35,9 @@ ru: [
 ],
 zh: [
   由HAL暴露的GPIO接口应该为所有接口或者端口上的每一个管脚提供一个专用的零大小类型，从而当所有的管脚分配静态已知时，提供一个零开销抽象。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Each GPIO Interface or Port should implement a `split` method returning
   a struct with every pin.
@@ -52,9 +52,9 @@ ru: [
 ],
 zh: [
   每个GPIO接口或者端口应该实现一个`split`方法，它返回一个拥有所有管脚的结构体。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Example:
 ],
@@ -63,7 +63,7 @@ de: [
 ],
 ru: [
   Пример:
-]))
+])
 
 ```rust
 pub struct PA0;
@@ -89,15 +89,15 @@ pub struct PortAPins {
 }
 ```
 
-= #tr((
+= #tr(
   en: [Pin types provide methods to erase pin and port],
   de: [Pin-Typen stellen Methoden zum Löschen von Pins und Ports bereit],
   ru: [Типы выводов предоставляют методы стирания вывода и порта],
   zh: [管脚类型提供方法去擦除管脚和端口],
-)) (C-ERASED-PIN)
+) (C-ERASED-PIN)
 <c-erased-pin>
 
-#tr((
+#tr(
 en: [
   Pins should provide type erasure methods that move their properties from
   compile time to runtime, and allow more flexibility in applications.
@@ -114,9 +114,9 @@ ru: [
 ],
 zh: [
   从编译时到运行时，管脚都应该提供可以改变属性的类型擦出方法，允许在应用中有更多的灵活性。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Example:
 ],
@@ -128,7 +128,7 @@ ru: [
 ],
 zh: [
   案例:
-]))
+])
 
 #raw(block: true, lang: "rust",
 "/// " + ts((
@@ -190,15 +190,15 @@ enum Port {
 }
 ")
 
-= #tr((
+= #tr(
   en: [Pin state should be encoded as type parameters],
   de: [Der Pin-Zustand sollte als Typparameter kodiert werden],
   ru: [Состояние вывода должно кодироваться как параметры типа],
   zh: [管脚状态应该被编码成类型参数],
-)) (C-PIN-STATE)
+) (C-PIN-STATE)
 <c-pin-state>
 
-#tr((
+#tr(
 en: [
   Pins may be configured as input or output with different characteristics
   depending on the chip or family. This state should be encoded in the
@@ -218,9 +218,9 @@ ru: [
 ],
 zh: [
   取决于芯片或者芯片系列，管脚可能被配置为具有不同特性的输出或者输入。这个状态应该编码进类型系统中以避免在错误的状态中使用管脚。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Additional, chip-specific state (eg. drive strength) may also be encoded
   in this way, using additional type parameters.
@@ -237,9 +237,9 @@ ru: [
 zh: [
   另外，也可以用这个方法使用额外的类型参数编码芯片特定的状态(eg.
   驱动强度)。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Methods for changing the pin state should be provided as `into_input`
   and `into_output` methods.
@@ -254,9 +254,9 @@ ru: [
 ],
 zh: [
   用来改变管脚状态的方法应该被实现成`into_input`和`into_output`方法。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Additionally, `with_{input,output}_state` methods should be provided
   that temporarily reconfigure a pin in a different state without moving it.
@@ -273,9 +273,9 @@ ru: [
 ],
 zh: [
   另外，应该提供`with_{input,output}_state`方法，在一个不同的状态中临时配置一个管脚而不是移动它。
-]))
+])
 
-#tr((
+#tr(
 en: [
   The following methods should be provided for every pin type (that is,
   both erased and non-erased pin types should provide the same API):
@@ -292,7 +292,7 @@ ru: [
 ],
 zh: [
   应该为每个的管脚类型提供下列的方法(也就是说，已擦除和未擦除的管脚类型应该提供一样的API):
-]))
+])
 - `pub fn into_input<N: InputState>(self, input: N) -> Pin<N>`
 - `pub fn into_output<N: OutputState>(self, output: N) -> Pin<N>`
 - ```rust
@@ -310,7 +310,7 @@ zh: [
   ) -> R
   ```
 
-#tr((
+#tr(
 en: [
   Pin state should be bounded by sealed traits. Users of the HAL should
   have no need to add their own state. The traits can provide HAL-specific
@@ -331,9 +331,9 @@ ru: [
 zh: [
   管脚状态应该用sealed
   traits来绑定。HAL的用户不必添加他们自己的状态。这个traits能提供HAL特定的方法，实现管脚状态API需要这些方法。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Example:
 ],
@@ -345,7 +345,7 @@ ru: [
 ],
 zh: [
   案例:
-]))
+])
 
 #raw(block: true, lang: "rust",
 "# use std::marker::PhantomData;
